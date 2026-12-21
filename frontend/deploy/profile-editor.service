@@ -1,0 +1,28 @@
+# Runs a published release as your own user on 127.0.0.1:4173, reachable only through Caddy (deploy/Caddyfile).
+# Copy to ~/.config/systemd/user/, then run
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now profile-editor
+#
+# To keep it running while you're logged out and start it on boot, run this once:
+#   sudo loginctl enable-linger $USER
+#
+# ~/profile-editor/ holds:
+#   app/ and node   the release, replaced by an update
+#   feedback.txt    what visitors sent, never touched by an update
+
+[Unit]
+Description=F-list Profile Editor
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=%h/profile-editor
+ExecStart=%h/profile-editor/node app/server.js
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=4173
+Environment=FEEDBACK_FILE=%h/profile-editor/feedback.txt
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
