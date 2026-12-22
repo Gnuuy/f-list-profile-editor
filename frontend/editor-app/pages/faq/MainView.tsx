@@ -35,6 +35,12 @@ const SHORTCUTS: Array<[string[], string]> = [
 // Newest first. A short summary of what changed for people using the editor.
 const CHANGELOG: Array<{ version: string; changes: string[] }> = [
     {
+        version: "0.5.1",
+        changes: [
+            "Security updates to the software the site is built with. Nothing about the editor itself has changed.",
+        ],
+    },
+    {
         version: "0.5.0",
         changes: [
             "New Image Converter tab: it resizes images to fit F-list's upload limits, at most 8000 × 8000 pixels and under 8 MB, and saves them as PNG with any transparency kept.",
